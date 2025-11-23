@@ -4,6 +4,9 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "Propietario")
 @Getter
@@ -16,7 +19,7 @@ public class Propietario
 {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id_propietario;
+    private Long id_propietario;
 
     @NotBlank(message = "el nombre es obligatorio")
     @Column(nullable = false)
@@ -29,6 +32,9 @@ public class Propietario
     @NotBlank(message = "el telefono es obligatorio")
     @Column(nullable = false)
     private String telefono;
+
+    @OneToMany(mappedBy = "propietario", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Mascota> mascotas = new ArrayList<>();
 
 }
 

@@ -2,6 +2,7 @@ package com.example.demo.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
 @Entity
@@ -16,7 +17,7 @@ public class Mascota
 {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id_mascota;
+    private Long id_mascota;
 
     @NotBlank(message = "el nombre es obligatorio")
     @Column(nullable = false)
@@ -26,14 +27,13 @@ public class Mascota
     @Column(nullable = false)
     private String especie;
 
-    @NotBlank(message = "la edad es obligatorio")
+    @NotNull(message = "la edad es obligatorio")
     @Column(nullable = false)
     private Integer edad;
 
     @ManyToOne
         @JoinColumn(name = "id_propietario")
-        private Propietario idPropietario;
-
+        private Propietario propietario;
 
 }
 
